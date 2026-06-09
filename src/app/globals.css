@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 11 11 12;
+  --on-background: 245 245 247;
+  --surface: 17 17 19;
+  --surface-dim: 15 16 18;
+  --surface-bright: 28 28 31;
+  --surface-container-lowest: 9 9 10;
+  --surface-container-low: 19 20 22;
+  --surface-container: 26 27 30;
+  --surface-container-high: 34 35 39;
+  --surface-container-highest: 44 45 49;
+  --on-surface: 245 245 247;
+  --on-surface-variant: 161 161 170;
+  --outline: 48 49 54;
+  --outline-variant: 36 37 42;
+  --primary: 245 245 247;
+  --on-primary: 17 17 19;
+  --secondary: 161 161 170;
+  --accent: 125 140 163;
+  --accent-container: 30 38 48;
+  --on-accent-container: 216 226 240;
+  --glass-rgb: 28 28 30;
+  --danger: 255 107 107;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: rgb(var(--background));
+  color: rgb(var(--on-background));
+  font-family:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter,
+    sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(var(--accent), 0.28);
+  color: rgb(var(--on-surface));
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family:
+      -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Inter,
+      sans-serif;
+    letter-spacing: -0.03em;
+  }
+
+  *:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 1px rgba(var(--accent), 0.92),
+      0 0 0 6px rgba(var(--accent), 0.14);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: rgba(var(--on-surface-variant), 0.62);
+  }
+}
+
+@layer components {
+  .app-frame {
+    @apply mx-auto min-h-screen w-full max-w-content px-5 pb-[calc(7.5rem+env(safe-area-inset-bottom))] pt-5 sm:px-6 sm:pt-6 lg:px-8 lg:pb-16;
+  }
+
+  .surface-card {
+    @apply rounded-[18px] border border-outline bg-surfaceContainer shadow-ambient;
+  }
+
+  .surface-card-subtle {
+    @apply rounded-[18px] border border-outlineVariant bg-surfaceContainerLow;
+  }
+
+  .glass-card {
+    @apply rounded-[24px] border border-white/5 bg-[rgba(28,28,30,0.72)] backdrop-blur-2xl shadow-ambient;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-[0.28em] text-onSurfaceVariant;
+  }
+
+  .touch-target {
+    @apply min-h-11 min-w-11;
+  }
+
+  .panel-divider {
+    @apply border-t border-outlineVariant;
+  }
+}
+
+@layer utilities {
+  .safe-top {
+    padding-top: max(env(safe-area-inset-top), 0.75rem);
+  }
+
+  .safe-bottom {
+    padding-bottom: max(env(safe-area-inset-bottom), 0.75rem);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
